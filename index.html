@@ -6,7 +6,8 @@
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{color-scheme:light dark;--wall:light-dark(#62bccb,#153846);--ink:light-dark(#10272f,#eef6f4);--floor:light-dark(#b9764a,#5b3a35);--bg:light-dark(#fff,#0e252e);--red:#d42a55;--tek:light-dark(#f0d3a4,#5a4128);--dum:light-dark(#cfd6e6,#39445c);--tur:light-dark(#ffc37d,#7a3f17);--own:light-dark(#f6b9c6,#5c2336)}
+:root{color-scheme:light dark;--wall:light-dark(#62bccb,#153846);--ink:light-dark(#10272f,#eef6f4);--floor:light-dark(#b9764a,#5b3a35);--bg:light-dark(#fff,#0e252e);--red:#d42a55;--tek:light-dark(#f0d3a4,#5a4128);--dum:light-dark(#cfd6e6,#39445c);--tur:light-dark(#ffc37d,#7a3f17);--own:light-dark(#f6b9c6,#5c2336);--top:var(--wall)}
+:root:lang(tr){--top:light-dark(#6fc0e6,#0b1238)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -17,11 +18,11 @@ p{margin:0;max-width:60ch}a{color:inherit}
 .in{padding-inline:max(5vw,16px,calc(50vw - 620px))}
 button{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:44px;cursor:pointer;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-header{background:var(--wall);display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding-block:10px}
+header{background:var(--top);display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding-block:10px}
 .logo{font-size:36px;margin-right:auto;text-decoration:none}
 header a:not(.logo){text-decoration:none;font-weight:600;padding:10px 0}header a:hover{text-decoration:underline}
 #lang{border:2px solid;background:none;padding:0 14px}
-.hero{background:var(--wall)}
+.hero{background:var(--top)}
 .say{display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:end;padding-block:clamp(22px,4vw,48px) 20px}
 .say p{margin-top:12px;font-size:19px}
 .act{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -80,7 +81,7 @@ footer{background:light-dark(#7d4527,#3d2725)}
 <main id="top">
 <section class="hero"><div class="in say"><div><h1 data-t="h1">Cihazında bir dost</h1><p data-t="sub">Tekir, Duman ve Sarman telefonunda, bilgisayarında dolaşır. Yumağı at, gör şenliği.</p></div>
 <div class="act"><button class="go" id="throw" data-t="throw">Yumak at</button><a class="dl" href="MaCat.exe" download><svg viewBox="0 0 13 13" width="26" height="26" fill="currentColor" shape-rendering="crispEdges" role="img" aria-label="Windows"><path d="M0 0h6v1h-6zM7 0h6v1h-6zM0 1h6v1h-6zM7 1h6v1h-6zM0 2h6v1h-6zM7 2h6v1h-6zM0 3h6v1h-6zM7 3h6v1h-6zM0 4h6v1h-6zM7 4h6v1h-6zM0 5h6v1h-6zM7 5h6v1h-6zM0 7h6v1h-6zM7 7h6v1h-6zM0 8h6v1h-6zM7 8h6v1h-6zM0 9h6v1h-6zM7 9h6v1h-6zM0 10h6v1h-6zM7 10h6v1h-6zM0 11h6v1h-6zM7 11h6v1h-6zM0 12h6v1h-6zM7 12h6v1h-6z"/></svg><span data-t="dw">İndir</span></a><span class="dl"><svg viewBox="0 0 15 15" width="30" height="30" shape-rendering="crispEdges" role="img" aria-label="Google Play"><path fill="#4a8df8" d="M0 1h1v1h-1zM0 2h2v1h-2zM0 3h3v1h-3zM0 4h4v1h-4zM0 5h5v1h-5zM0 6h6v1h-6zM0 7h7v1h-7zM0 8h6v1h-6zM0 9h5v1h-5zM0 10h4v1h-4zM0 11h3v1h-3zM0 12h2v1h-2zM0 13h1v1h-1z"/><path fill="#f0483e" d="M0 0h1v1h-1zM1 1h2v1h-2zM2 2h3v1h-3zM3 3h4v1h-4zM4 4h5v1h-5zM5 5h4v1h-4zM6 6h3v1h-3z"/><path fill="#fbc02d" d="M9 5h2v1h-2zM9 6h4v1h-4zM9 7h6v1h-6zM9 8h4v1h-4zM9 9h2v1h-2z"/><path fill="#34a853" d="M7 7h2v1h-2zM6 8h3v1h-3zM5 9h4v1h-4zM4 10h5v1h-5zM3 11h4v1h-4zM2 12h3v1h-3zM1 13h2v1h-2zM0 14h1v1h-1z"/></svg><span data-t="soon">Yakında</span></span></div></div>
-<canvas id="stage" role="img" aria-label="Piksel bir odada gezen üç kedi / Three pixel cats in a room"></canvas></section>
+<canvas id="stage" role="img" aria-label="İstanbul Boğazı'na bakan bir çatıda üç piksel kedi"></canvas></section>
 
 <section id="kediler"><div class="in head"><h2 data-t="ch">Üç kedi, bir ekran</h2><p data-t="cp">Birini seç ya da üçünü birden sal.</p></div>
 <div class="cats">
@@ -113,7 +114,8 @@ footer{background:light-dark(#7d4527,#3d2725)}
 const EN={priv:"Privacy",n1:"Cats",n2:"What they do",n3:"Get it",h1:"A friend on your device",sub:"Three pixel cats roam your phone and your computer. Throw the yarn and they run after it.",throw:"Throw the yarn",soon:"Coming soon",ch:"Three cats, one screen",cp:"Pick one, or let all three out.",c1n:"Tabby",c2n:"Smoky",c3n:"Orange",c4n:"Your own cat",c4:"Coming soon.",dh:"Their mood follows your phone",m1:"Happy when you plug in",m1p:"Connect the charger and your cat cheers up.",m2:"Asleep at night",m2p:"Bedtime runs from 23:00 to 07:00.",m3:"Drowsy on low battery",m3p:"At 15% or below, when not charging.",kh:"They walk on your windows",kp:"On your computer they climb the side of a window, then walk, sit and lie down on top. Drag a window by its title bar and the cat on it comes along.",kn:"Notes",kf:"Photos",dw:"Download",gh:"Bring your cat home",gb:"Download",g4:"Coming soon",g1:"Coming soon",};
 const els=[...document.querySelectorAll('[data-t]')],TR={};els.forEach(e=>TR[e.dataset.t]=e.textContent);
 const lb=document.getElementById('lang');let lang='tr',mood='charge';
-const setLang=l=>{lang=l;document.documentElement.lang=l;els.forEach(e=>e.textContent=(l=='en'?EN:TR)[e.dataset.t]);lb.textContent=l=='en'?'TR':'EN';lb.lang=l=='en'?'tr':'en';lb.setAttribute('aria-label',l=='en'?"Türkçeye geç":"Switch to English");setMood(mood)};
+const setLang=l=>{lang=l;document.documentElement.lang=l;els.forEach(e=>e.textContent=(l=='en'?EN:TR)[e.dataset.t]);lb.textContent=l=='en'?'TR':'EN';lb.lang=l=='en'?'tr':'en';lb.setAttribute('aria-label',l=='en'?"Türkçeye geç":"Switch to English");setMood(mood);
+ st.setAttribute('aria-label',l=='en'?'Three pixel cats in a room':"İstanbul Boğazı'na bakan bir çatıda üç piksel kedi");cw&&size();dw&&dwall()};
 lb.onclick=()=>{setLang(lang=='tr'?'en':'tr');try{localStorage.macatPick=lang}catch(e){}};
 
 // ---- Kediler: uygulamadaki gerçek kareler. cats.webp: 3 satır (tekir, duman, turuncu), 14 sütun.
@@ -124,10 +126,24 @@ const put=(c,n,f,x,y,k,d)=>{c.save();c.translate(x,y);c.scale(d<0?-k:k,k);c.draw
 
 // ---- Oda
 const st=document.getElementById('stage'),sx=st.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)'),dk=matchMedia('(prefers-color-scheme:dark)');
-const FL=22;let S=4,w=0,h=0,room=null,ball=null,drag=null,tick=0;
+let FL=22,S=4,w=0,h=0,room=null,ball=null,drag=null,tick=0;
 const pets=['tekir','duman','turuncu'].map((n,i)=>({n,x:0,d:i==1?-1:1,m:['walk','sit','walk'][i],t:120+i*90,s:0}));let K=1,cw=0,ch=0,R=1;
 const dark=()=>{const t=document.documentElement.dataset.theme;return t?t=='dark':dk.matches};
+// ---- Türkçede oda yerine İstanbul. Dosyalarda üstte gökyüzü, deniz ve çatı (1260x183), altında parçalar var: [x, genişlik, sahnedeki y]
+const ist=[0,1].map(()=>new Image()),ISTH=183,PART={kule:[0,90,29],galata:[100,104,3],cami:[210,60,29],vapur:[280,90,29],ay:[440,40,29],isik:[490,104,29]},isTR=()=>lang=='tr';
+const part=(x,im,n,at,y=0)=>{const[a,b,c]=PART[n];x.drawImage(im,a,ISTH,b,124,Math.round(at),c+y,b,124)};
+const spots=(q,desk)=>q<230?{kule:-2,galata:q-100,cami:null,ay:q*.44}:desk?{kule:q*.5-46,galata:q-104,cami:q*.1,ay:q*.52}:{kule:q*.12,galata:q-104,cami:q*.56,ay:q*.45};
+// arka: vapurun arkasında kalanlar, ön: önünde kalanlar
+function bosphorus(q,e,front,desk){const c=document.createElement('canvas'),im=ist[+dark()],n=dark(),y=e-ISTH;c.width=q;c.height=e;const x=c.getContext('2d'),o=spots(q,desk);if(!im.naturalWidth)return c;
+ if(front){part(x,im,'kule',o.kule,y);if(n)part(x,im,'isik',o.galata,y);part(x,im,'galata',o.galata,y);return c}
+ x.fillStyle=n?'#0b1238':'#6fc0e6';x.fillRect(0,0,q,e);for(let i=0;i<q;i+=1260)x.drawImage(im,0,0,1260,ISTH,i,y,1260,ISTH);
+ if(o.cami!=null)part(x,im,'cami',o.cami,y);if(n)part(x,im,'ay',o.ay,y);
+ for(const[a,w,px,py]of q<230?[[20,11,.5,62],[40,5,.44,84]]:[[0,13,.36,66],[20,11,.68,44],[40,5,.42,80],[40,5,.72,72]])x.drawImage(im,380+a,ISTH,w,5,Math.round(q*px),y+py,w,5);
+ return c}
+let front=null,boat=.42;
 function paint(){
+ if(isTR()){front=bosphorus(w,h,1);return bosphorus(w,h)}
+ front=null;
  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),n=dark(),f=h-FL;
  const r=(a,b,q,e,col)=>{x.fillStyle=col;x.fillRect(Math.round(a),Math.round(b),q,e)};
  const wood=n?'#5b3a35':'#b9764a',wl=n?'#73493f':'#d3915f',wd=n?'#41292a':'#8f5533';
@@ -152,14 +168,14 @@ function paint(){
  }
  if(w>=280){const lx=Math.round(w*.9);r(lx,f-62,2,62,wd);r(lx-6,f-2,14,2,wd);for(let i=0;i<13;i++)r(lx-5-i/2,f-75+i,12+i,1,n?'#ffdf8a':'#ffe9b0')}
  return c}
-function size(){const v=st.clientWidth;if(!v)return;const ow=cw;cw=v;S=cw<600?2.5:3;K=cw<600?.72:1;w=Math.ceil(cw/S);h=cw<600?116:124;ch=Math.round(h*S);R=Math.min(3,devicePixelRatio||1);
+function size(){const v=st.clientWidth;if(!v)return;const ow=cw;cw=v;S=isTR()?2:cw<600?2.5:3;FL=isTR()?33:22;K=cw<600?.72:1;w=Math.ceil(cw/S);h=isTR()?ISTH:cw<600?116:124;ch=Math.round(h*S);R=Math.min(3,devicePixelRatio||1);
  st.width=Math.round(cw*R);st.height=Math.round(ch*R);st.style.height=ch+'px';pets.forEach((p,i)=>p.x=ow?p.x*cw/ow:cw*(i+.5)/3);room=paint();draw()}
-function draw(){if(!room||!cats.naturalWidth)return;sx.setTransform(R,0,0,R,0,0);sx.imageSmoothingEnabled=false;sx.clearRect(0,0,cw,ch);sx.drawImage(room,0,0,w*S,ch);sx.imageSmoothingEnabled=K*R%1>0;sx.imageSmoothingQuality='high';
+function draw(){if(!room||!cats.naturalWidth)return;sx.setTransform(R,0,0,R,0,0);sx.imageSmoothingEnabled=false;sx.clearRect(0,0,cw,ch);sx.drawImage(room,0,0,w*S,ch);if(front){const im=ist[+dark()],[a,b,y]=PART.vapur;if(im.naturalWidth)sx.drawImage(im,a,ISTH,b,124,Math.round(boat*(w+b)-b)*S,y*S,b*S,124*S);sx.drawImage(front,0,0,w*S,ch)}sx.imageSmoothingEnabled=K*R%1>0;sx.imageSmoothingQuality='high';
  pets.forEach((p,i)=>{const y=ch-FL*S+16*K+i*13*K;
   const f=p.m=='walk'?WALK[Math.floor(p.s/(13*K))%8]:p.m=='sleep'?NAP:(tick+i*70)%260<9?BLINK:SIT;
   sx.fillStyle='#0003';sx.beginPath();sx.ellipse(p.x,y-1,(p.m=='sit'?46:66)*K,6*K,0,0,7);sx.fill();put(sx,p.n,f,p.x,y,K,p.d)});
  if(ball){const r=20*K;sx.fillStyle='#0003';sx.beginPath();sx.ellipse(ball.x,ch-7,r*.8,4*K,0,0,7);sx.fill();sx.save();sx.translate(ball.x,ball.y);sx.rotate(ball.x/r);sx.drawImage(yarn,-r,-r,2*r,2*r);sx.restore()}}
-function step(){tick++;const r=20*K,g=ch-8-r;
+function step(){tick++;boat-=.07/(w+90);if(boat<0)boat=1;const r=20*K,g=ch-8-r;
  if(ball&&!drag){ball.vy+=.5;ball.x+=ball.vx;ball.y+=ball.vy;if(ball.y>g){ball.y=g;ball.vy*=-.55;if(Math.abs(ball.vy)<1.6)ball.vy=0;ball.vx*=.96}if(ball.x<r||ball.x>cw-r){ball.x=Math.max(r,Math.min(cw-r,ball.x));ball.vx*=-.8}if(--ball.t<0)ball=null}
  pets.forEach((p,i)=>{
   if(ball){const dx=ball.x-p.x-(i-1)*62*K,far=Math.abs(dx);if(far>(p.m=='walk'?8:40)){p.m='walk';p.d=Math.sign(dx);const v=Math.min(far,(3.6+i*.4)*K);p.x+=p.d*v;p.s+=v*.75}else{p.m='sit';p.d=Math.sign(ball.x-p.x)||p.d;if(!drag&&ball.y>g-4&&Math.abs(ball.vx)<.6&&Math.random()<.012){ball.vx=(Math.random()<.5?-1:1)*(7+Math.random()*7);ball.vy=-5}}p.t=60;p.x=Math.max(85*K,Math.min(cw-85*K,p.x));if(p.m=='walk'&&(p.x<=85*K&&dx<0||p.x>=cw-85*K&&dx>0))p.m='sit';return}
@@ -222,7 +238,7 @@ function ddraw(){if(!dw||!cats.naturalWidth||!extra.naturalWidth)return;const r=
  for(const p of dcats){const f=dframe(p),y=p.y+1;if(f<100){put(dx,p.n,f,p.x,y,DK,p.d);continue}
   dx.save();dx.translate(p.x,y);dx.scale(p.d*DK,DK);dx.drawImage(extra,(f-100)*216,ROW[p.n]*216,216,216,-108,-211,216,216);dx.restore()}}
 const dplace=w=>{const m=dw/2,a=w.i?m+4:4,b=(w.i?dw-4:m-4)-w.w;w.x=Math.max(a,Math.min(b,w.x));w.y=Math.max(150*DK,Math.min(fl-222*DK,w.y));w.el.style.width=w.w+'px';w.el.style.transform=`translate(${w.x}px,${w.y}px)`};
-function dwall(){const c=$('wall'),x=c.getContext('2d'),n=dark(),W=c.width=Math.ceil(dw/4),H=c.height=Math.ceil(dh/4);x.fillStyle=n?'#0b1238':'#bfe9f5';x.fillRect(0,0,W,H);
+function dwall(){const c=$('wall'),x=c.getContext('2d'),n=dark();if(isTR()){const W=c.width=Math.ceil(dw/2),H=c.height=Math.ceil(dh/2);x.drawImage(bosphorus(W,H,0,1),0,19);x.drawImage(bosphorus(W,H,1,1),0,19);x.fillStyle=n?'#0b1238':'#6fc0e6';x.fillRect(0,0,W,19);return}const W=c.width=Math.ceil(dw/4),H=c.height=Math.ceil(dh/4);x.fillStyle=n?'#0b1238':'#bfe9f5';x.fillRect(0,0,W,H);
  if(n){x.fillStyle='#fff';for(let i=0;i<40;i++)x.fillRect((i*37)%W,(i*17)%Math.round(H*.6),1,1)}
  for(let i=0;i<W;i++){const a=Math.round(H*.42+7*Math.sin(i/19)),b=Math.round(H*.26+5*Math.sin(i/13+2));x.fillStyle=n?'#2a3b6b':'#8cc7b0';x.fillRect(i,H-a,1,a);x.fillStyle=n?'#1e2c4f':'#4f9d83';x.fillRect(i,H-b,1,b)}}
 function dsize(){const W=box.clientWidth,H=box.clientHeight;if(!W||W==dw&&H==dh)return;const o=dw,ok=DK,r=Math.min(3,devicePixelRatio||1);dw=W;dh=H;DK=W<560?.52:W<900?.7:.85;fl=H-32+4;dc.width=W*r;dc.height=H*r;
@@ -241,6 +257,7 @@ dk.addEventListener('change',()=>{if(dw)dwall()});const dmo=new MutationObserver
 extra.onload=ddraw;extra.src='climb.webp';requestAnimationFrame(dloop);
 let l0=(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en';try{l0=localStorage.macatPick||l0}catch(e){}setLang(l0=='en'?'en':'tr');
 yarn.src='yarn.png';cats.onload=()=>{draw();mini();ddraw()};cats.src='cats.webp';
+ist.forEach((m,i)=>{m.onload=()=>{re();if(dw)dwall()};m.src=i?'istanbul-gece.png':'istanbul-gunduz.png'});
 requestAnimationFrame(loop);
 }
 </script></body></html>
