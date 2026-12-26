@@ -115,13 +115,13 @@ footer{color:#fff;background:light-dark(#7d4527,#3d2725);padding-block:26px}
 </main>
 <footer class="in">Ma'Cat, Catist</footer>
 <script>
-// Dil: adresteki #en ya da #tr, yoksa sitede seçilen dil. Script çalışmazsa iki dil de görünür.
+// Dil: adresteki #en ya da #tr, yoksa sitede seçilen dil, o da yoksa tarayıcının dili. Script çalışmazsa iki dil de görünür.
 const $=id=>document.getElementById(id),lb=$('lang');
 const show=l=>{const en=l=='en';$('tr').hidden=en;$('en').hidden=!en;document.documentElement.lang=l;
  document.title=en?"Ma'Cat Privacy policy":"Ma'Cat Gizlilik politikası";
  lb.textContent=en?'TR':'EN';lb.lang=en?'tr':'en';lb.setAttribute('aria-label',en?'Türkçeye geç':'Switch to English')};
 let l=location.hash.slice(1);
-if(l!='en'&&l!='tr'){l='tr';try{l=localStorage.macatLang=='en'?'en':'tr'}catch(e){}}
+if(l!='en'&&l!='tr'){l=(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en';try{l=localStorage.macatPick=='en'?'en':localStorage.macatPick=='tr'?'tr':l}catch(e){}}
 show(l);lb.hidden=false;
-lb.onclick=()=>{l=l=='en'?'tr':'en';show(l);try{localStorage.macatLang=l}catch(e){}scrollTo(0,0)};
+lb.onclick=()=>{l=l=='en'?'tr':'en';show(l);try{localStorage.macatPick=l}catch(e){}scrollTo(0,0)};
 </script></body></html>

@@ -27,7 +27,10 @@ header a:not(.logo){text-decoration:none;font-weight:600;padding:10px 0}header a
 .act{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .go{background:var(--red);color:#fff;border:0;padding:14px 24px;box-shadow:inset 0 -5px #0003}
 .go:active{box-shadow:inset 0 5px #0003}
-.soon{font-weight:600}
+.dl{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#000;font-weight:600;line-height:1.2;text-decoration:none;box-shadow:inset 0 -5px #0002}span.dl{position:relative}span.dl::before{content:'';position:absolute;right:6px;bottom:100%;width:68px;height:47px;background:url(peek.png) 0 47px no-repeat;image-rendering:pixelated;pointer-events:none;transition:background-position .25s steps(8)}.act span.dl::before,span.dl:hover::before{background-position:0 0}@media(prefers-reduced-motion:reduce){span.dl::before{transition:none}}a.dl:hover{text-decoration:underline}a.dl:active{box-shadow:inset 0 5px #0002}.dl svg{flex:none;shape-rendering:crispEdges}
+.act>*,.dl{width:160px;height:50px;padding:0 8px 5px;justify-content:center;white-space:nowrap}
+@media(max-width:560px){.act>*{width:calc(50% - 6px)}.act .go{order:1}.dl{gap:8px}}
+.get .dl{margin-top:8px}.get :focus-visible{outline-color:#fff}
 #stage{display:block;width:100%;touch-action:pan-y;cursor:grab}
 .cats{display:grid;grid-template-columns:repeat(4,1fr)}
 .cats article{padding:36px 20px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
@@ -37,6 +40,8 @@ header a:not(.logo){text-decoration:none;font-weight:600;padding:10px 0}header a
 .day h2{margin-bottom:22px}
 #moods button{display:block;width:100%;text-align:left;background:none;border:0;border-top:2px solid color-mix(in srgb,var(--ink) 20%,transparent);padding:18px 16px;font-weight:400;font-size:17px;line-height:1.5}
 #moods b{display:block;font:400 28px/1.1 "Jersey 15",monospace;margin-bottom:4px}
+#moods button,#moods button *{cursor:pointer}
+@media(hover:hover){#moods button:hover{background:color-mix(in srgb,var(--wall) 35%,transparent)}#moods button:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}}
 #moods button[aria-pressed=true]{background:var(--wall)}
 .phone{width:270px;height:500px;margin:auto;background:#15191d;border-radius:38px;padding:10px;box-shadow:inset 0 0 0 2px #4b555c}
 .scr{height:100%;border-radius:29px;overflow:hidden;display:flex;flex-direction:column;background:#ffd9a0;color:#10272f}
@@ -58,11 +63,12 @@ header a:not(.logo){text-decoration:none;font-weight:600;padding:10px 0}header a
 .w2 .apps{padding:16px;gap:12px;grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}.w2 .apps i{border-radius:4px}
 .task{position:absolute;inset:auto 0 0;height:32px;background:#15191d;display:flex;gap:10px;justify-content:center;align-items:center}.task i{width:16px;height:16px;border-radius:4px;background:#f2c14e}.task i:nth-child(2){background:#e07a4a}.task i:nth-child(3){background:#62bccb}.task i:nth-child(4){background:#2f8a5b}
 .get{background:var(--red);color:#fff}
-.get>div{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px 48px;padding-block:clamp(40px,6vw,72px);align-items:start}
+.get>div{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:28px 48px;padding-block:clamp(40px,6vw,72px);align-items:start}
 .get h3{margin-bottom:6px}
 footer{color:#fff}
 footer{background:light-dark(#7d4527,#3d2725)}
 .soc{display:grid;place-items:center;width:48px;height:48px;margin:-9px}.soc:hover{background:#fff2}footer>div{align-items:center;display:flex;flex-wrap:wrap;gap:8px 32px;padding-block:26px}footer span:first-child{margin-right:auto}
+@media(max-width:1100px){.say{grid-template-columns:1fr}.act{margin-top:34px}}
 @media(max-width:820px){.cats{grid-template-columns:1fr 1fr}.day,.say{grid-template-columns:1fr}.get>div{grid-template-columns:1fr}}
 @media(max-width:820px){.day{gap:0}.day>div:first-child{display:contents}#moods{order:2;margin-top:24px}.phone{order:1;height:400px}.day h2{margin-bottom:14px}}
 @media(max-width:600px){.w2 .apps{grid-template-columns:repeat(3,1fr);padding:12px;gap:8px}#pcs{height:350px;border-width:6px}.tb{height:28px;font-size:12px}.w1 svg{height:28px;width:66px}.w1 .tb{padding-left:8px}.w2 .tb{justify-content:end;padding-right:10px}.w2 .tb i{left:9px;width:10px;height:10px;box-shadow:15px 0 #febc2e,30px 0 #28c840}.ln{padding:12px}}
@@ -72,8 +78,8 @@ footer{background:light-dark(#7d4527,#3d2725)}
 </style></head><body>
 <header class="in"><a class="logo" href="#top">Ma'Cat</a><a href="#kediler" data-t="n1">Kediler</a><a href="#haller" data-t="n2">Neler yapar</a><a href="#indir" data-t="n3">İndir</a><button id="lang" lang="en" aria-label="Switch to English">EN</button></header>
 <main id="top">
-<section class="hero"><div class="in say"><div><h1 data-t="h1">Ekranına bir kedi sahiplen</h1><p data-t="sub">Üç piksel kedi telefonunda ve bilgisayarında geziyor. Yumağı at, peşinden koşsunlar.</p></div>
-<div class="act"><button class="go" id="throw" data-t="throw">Yumak at</button><span class="soon" data-t="soon">Google Play'de yakında</span></div></div>
+<section class="hero"><div class="in say"><div><h1 data-t="h1">Cihazında bir dost</h1><p data-t="sub">Tekir, Duman ve Turuncu telefonunda, bilgisayarında dolaşır. Yumağı at, gör şenliği.</p></div>
+<div class="act"><button class="go" id="throw" data-t="throw">Yumak at</button><a class="dl" href="MaCat.exe" download><svg viewBox="0 0 13 13" width="26" height="26" fill="currentColor" shape-rendering="crispEdges" role="img" aria-label="Windows"><path d="M0 0h6v1h-6zM7 0h6v1h-6zM0 1h6v1h-6zM7 1h6v1h-6zM0 2h6v1h-6zM7 2h6v1h-6zM0 3h6v1h-6zM7 3h6v1h-6zM0 4h6v1h-6zM7 4h6v1h-6zM0 5h6v1h-6zM7 5h6v1h-6zM0 7h6v1h-6zM7 7h6v1h-6zM0 8h6v1h-6zM7 8h6v1h-6zM0 9h6v1h-6zM7 9h6v1h-6zM0 10h6v1h-6zM7 10h6v1h-6zM0 11h6v1h-6zM7 11h6v1h-6zM0 12h6v1h-6zM7 12h6v1h-6z"/></svg><span data-t="dw">İndir</span></a><span class="dl"><svg viewBox="0 0 15 15" width="30" height="30" shape-rendering="crispEdges" role="img" aria-label="Google Play"><path fill="#4a8df8" d="M0 1h1v1h-1zM0 2h2v1h-2zM0 3h3v1h-3zM0 4h4v1h-4zM0 5h5v1h-5zM0 6h6v1h-6zM0 7h7v1h-7zM0 8h6v1h-6zM0 9h5v1h-5zM0 10h4v1h-4zM0 11h3v1h-3zM0 12h2v1h-2zM0 13h1v1h-1z"/><path fill="#f0483e" d="M0 0h1v1h-1zM1 1h2v1h-2zM2 2h3v1h-3zM3 3h4v1h-4zM4 4h5v1h-5zM5 5h4v1h-4zM6 6h3v1h-3z"/><path fill="#fbc02d" d="M9 5h2v1h-2zM9 6h4v1h-4zM9 7h6v1h-6zM9 8h4v1h-4zM9 9h2v1h-2z"/><path fill="#34a853" d="M7 7h2v1h-2zM6 8h3v1h-3zM5 9h4v1h-4zM4 10h5v1h-5zM3 11h4v1h-4zM2 12h3v1h-3zM1 13h2v1h-2zM0 14h1v1h-1z"/></svg><span data-t="soon">Yakında</span></span></div></div>
 <canvas id="stage" role="img" aria-label="Piksel bir odada gezen üç kedi / Three pixel cats in a room"></canvas></section>
 
 <section id="kediler"><div class="in head"><h2 data-t="ch">Üç kedi, bir ekran</h2><p data-t="cp">Birini seç ya da üçünü birden sal.</p></div>
@@ -81,7 +87,7 @@ footer{background:light-dark(#7d4527,#3d2725)}
 <article style="background:var(--tek)"><i class="cat tekir"></i><h3 data-t="c1n">Tekir</h3></article>
 <article style="background:var(--dum)"><i class="cat duman"></i><h3 data-t="c2n">Duman</h3></article>
 <article style="background:var(--tur)"><i class="cat turuncu"></i><h3 data-t="c3n">Turuncu</h3></article>
-<article style="background:var(--own)"><i class="cat own"></i><h3 data-t="c4n">Kendi kedin</h3><p data-t="c4">Yakında.</p></article>
+<article style="background:var(--own)"><i class="cat own"></i><h3 data-t="c4n">Senin kedin</h3><p data-t="c4">Yakında.</p></article>
 </div></section>
 
 <section id="haller" class="in day"><div><h2 data-t="dh">Telefonuna göre halleri değişir</h2><div id="moods">
@@ -97,18 +103,18 @@ footer{background:light-dark(#7d4527,#3d2725)}
 <div class="win w2"><div class="tb"><i></i><span data-t="kf">Fotoğraflar</span></div><div class="apps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <div class="task"><i></i><i></i><i></i><i></i></div><canvas id="dc"></canvas></div></section>
 
-<section id="indir" class="get"><div class="in"><h2 data-t="gh">Kediler yolda</h2><div><h3>Android</h3><p data-t="g1">Google Play'de yakında.</p></div><div><h3 data-t="g2n">Windows ve macOS</h3><p data-t="g2">Masaüstü sürümü hazırlanıyor.</p></div></div></section>
+<section id="indir" class="get"><div class="in"><h2 data-t="gh">Kedini kap</h2><div><h3>Windows</h3><a class="dl" href="MaCat.exe" download><svg viewBox="0 0 13 13" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M0 0h6v1h-6zM7 0h6v1h-6zM0 1h6v1h-6zM7 1h6v1h-6zM0 2h6v1h-6zM7 2h6v1h-6zM0 3h6v1h-6zM7 3h6v1h-6zM0 4h6v1h-6zM7 4h6v1h-6zM0 5h6v1h-6zM7 5h6v1h-6zM0 7h6v1h-6zM7 7h6v1h-6zM0 8h6v1h-6zM7 8h6v1h-6zM0 9h6v1h-6zM7 9h6v1h-6zM0 10h6v1h-6zM7 10h6v1h-6zM0 11h6v1h-6zM7 11h6v1h-6zM0 12h6v1h-6zM7 12h6v1h-6z"/></svg><span data-t="gb">İndir</span></a></div><div><h3>Google Play</h3><span class="dl"><svg viewBox="0 0 15 15" width="30" height="30" shape-rendering="crispEdges" aria-hidden="true"><path fill="#4a8df8" d="M0 1h1v1h-1zM0 2h2v1h-2zM0 3h3v1h-3zM0 4h4v1h-4zM0 5h5v1h-5zM0 6h6v1h-6zM0 7h7v1h-7zM0 8h6v1h-6zM0 9h5v1h-5zM0 10h4v1h-4zM0 11h3v1h-3zM0 12h2v1h-2zM0 13h1v1h-1z"/><path fill="#f0483e" d="M0 0h1v1h-1zM1 1h2v1h-2zM2 2h3v1h-3zM3 3h4v1h-4zM4 4h5v1h-5zM5 5h4v1h-4zM6 6h3v1h-3z"/><path fill="#fbc02d" d="M9 5h2v1h-2zM9 6h4v1h-4zM9 7h6v1h-6zM9 8h4v1h-4zM9 9h2v1h-2z"/><path fill="#34a853" d="M7 7h2v1h-2zM6 8h3v1h-3zM5 9h4v1h-4zM4 10h5v1h-5zM3 11h4v1h-4zM2 12h3v1h-3zM1 13h2v1h-2zM0 14h1v1h-1z"/></svg><span data-t="g1">Yakında</span></span></div><div><h3>macOS</h3><span class="dl"><svg viewBox="4 32 376 448" width="28" height="34" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.2z"/></svg><span data-t="g4">Yakında</span></span></div></div></section>
 </main>
 <footer><div class="in"><span>Ma'Cat, Catist</span><a href="privacy.html" data-t="priv">Gizlilik</a><a class="soc" href="https://www.instagram.com/catist.macat" aria-label="Instagram: @catist.macat" title="@catist.macat"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor" stroke="none"/></svg></a></div></footer>
 
 <script>
 {
 // ---- Diller: Türkçe HTML'de, İngilizce burada
-const EN={priv:"Privacy",n1:"Cats",n2:"What they do",n3:"Get it",h1:"Adopt a cat for your screen",sub:"Three pixel cats roam your phone and your computer. Throw the yarn and they run after it.",throw:"Throw the yarn",soon:"Coming soon to Google Play",ch:"Three cats, one screen",cp:"Pick one, or let all three out.",c1n:"Tabby",c2n:"Smoky",c3n:"Orange",c4n:"Your own cat",c4:"Coming soon.",dh:"Their mood follows your phone",m1:"Happy when you plug in",m1p:"Connect the charger and your cat cheers up.",m2:"Asleep at night",m2p:"Bedtime runs from 23:00 to 07:00.",m3:"Drowsy on low battery",m3p:"At 15% or below, when not charging.",kh:"They walk on your windows",kp:"On your computer they climb the side of a window, then walk, sit and lie down on top. Drag a window by its title bar and the cat on it comes along.",kn:"Notes",kf:"Photos",gh:"The cats are on their way",g1:"Coming soon to Google Play.",g2n:"Windows and macOS",g2:"The desktop version is in the works."};
+const EN={priv:"Privacy",n1:"Cats",n2:"What they do",n3:"Get it",h1:"A friend on your device",sub:"Three pixel cats roam your phone and your computer. Throw the yarn and they run after it.",throw:"Throw the yarn",soon:"Coming soon",ch:"Three cats, one screen",cp:"Pick one, or let all three out.",c1n:"Tabby",c2n:"Smoky",c3n:"Orange",c4n:"Your own cat",c4:"Coming soon.",dh:"Their mood follows your phone",m1:"Happy when you plug in",m1p:"Connect the charger and your cat cheers up.",m2:"Asleep at night",m2p:"Bedtime runs from 23:00 to 07:00.",m3:"Drowsy on low battery",m3p:"At 15% or below, when not charging.",kh:"They walk on your windows",kp:"On your computer they climb the side of a window, then walk, sit and lie down on top. Drag a window by its title bar and the cat on it comes along.",kn:"Notes",kf:"Photos",dw:"Download",gh:"Bring your cat home",gb:"Download",g4:"Coming soon",g1:"Coming soon",};
 const els=[...document.querySelectorAll('[data-t]')],TR={};els.forEach(e=>TR[e.dataset.t]=e.textContent);
 const lb=document.getElementById('lang');let lang='tr',mood='charge';
-const setLang=l=>{lang=l;document.documentElement.lang=l;els.forEach(e=>e.textContent=(l=='en'?EN:TR)[e.dataset.t]);lb.textContent=l=='en'?'TR':'EN';lb.lang=l=='en'?'tr':'en';lb.setAttribute('aria-label',l=='en'?"Türkçeye geç":"Switch to English");try{localStorage.macatLang=l}catch(e){}setMood(mood)};
-lb.onclick=()=>setLang(lang=='tr'?'en':'tr');
+const setLang=l=>{lang=l;document.documentElement.lang=l;els.forEach(e=>e.textContent=(l=='en'?EN:TR)[e.dataset.t]);lb.textContent=l=='en'?'TR':'EN';lb.lang=l=='en'?'tr':'en';lb.setAttribute('aria-label',l=='en'?"Türkçeye geç":"Switch to English");setMood(mood)};
+lb.onclick=()=>{setLang(lang=='tr'?'en':'tr');try{localStorage.macatPick=lang}catch(e){}};
 
 // ---- Kediler: uygulamadaki gerçek kareler. cats.webp: 3 satır (tekir, duman, turuncu), 14 sütun.
 const CW=200,CH=152,ROW={tekir:0,duman:1,turuncu:2},WALK=[0,1,2,3,4,5,6,7],SIT=8,BLINK=9,HAPPY=10,LIE=11,DOZE=12,NAP=13;
@@ -233,7 +239,7 @@ const dro=new ResizeObserver(dsize);dro.observe(box);
 const dio=new IntersectionObserver(e=>dseen=e[0].isIntersecting);dio.observe(box);
 dk.addEventListener('change',()=>{if(dw)dwall()});const dmo=new MutationObserver(()=>{if(dw)dwall()});dmo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 extra.onload=ddraw;extra.src='climb.webp';requestAnimationFrame(dloop);
-let l0='tr';try{l0=localStorage.macatLang||'tr'}catch(e){}setLang(l0=='en'?'en':'tr');
+let l0=(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en';try{l0=localStorage.macatPick||l0}catch(e){}setLang(l0=='en'?'en':'tr');
 yarn.src='yarn.png';cats.onload=()=>{draw();mini();ddraw()};cats.src='cats.webp';
 requestAnimationFrame(loop);
 }
