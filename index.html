@@ -4,10 +4,15 @@
 <meta name="description" content="Ma'Cat: telefonunun ve bilgisayarının ekranında gezen piksel kediler.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icon.png">
+<script>// Yılbaşı teması: her yıl 20 Aralık - 6 Ocak
+{const d=new Date,m=d.getMonth(),g=d.getDate();if(m==11&&g>19||!m&&g<7)document.documentElement.dataset.yb=''}</script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:light dark;--wall:light-dark(#62bccb,#153846);--ink:light-dark(#10272f,#eef6f4);--floor:light-dark(#b9764a,#5b3a35);--bg:light-dark(#fff,#0e252e);--red:#d42a55;--tek:light-dark(#f0d3a4,#5a4128);--dum:light-dark(#cfd6e6,#39445c);--tur:light-dark(#ffc37d,#7a3f17);--own:light-dark(#f6b9c6,#5c2336);--top:var(--wall)}
 :root:lang(tr){--top:light-dark(#6fc0e6,#0b1238)}
+:root[data-yb]{--top:light-dark(#f3e4cd,#3b1626);--cizgi:light-dark(#eed9bd,#321020);--cerceve:light-dark(#3a2430,#14090f)}
+[data-yb] header,[data-yb] .hero{background:repeating-linear-gradient(90deg,var(--top) 0 40px,var(--cizgi) 0 80px)}
+[data-yb] .logo{color:light-dark(#c0392f,#fff)}[data-yb] .act>*{outline:2px solid var(--cerceve)}[data-yb] .act>:focus-visible{outline-color:var(--ink)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -118,7 +123,7 @@ const EN={priv:"Privacy",n1:"Cats",n2:"What they do",n3:"Get it",h1:"A friend on
 const els=[...document.querySelectorAll('[data-t]')],TR={};els.forEach(e=>TR[e.dataset.t]=e.textContent);
 const lb=document.getElementById('lang');let lang='tr',mood='charge';
 const setLang=l=>{lang=l;document.documentElement.lang=l;els.forEach(e=>e.textContent=(l=='en'?EN:TR)[e.dataset.t]);lb.textContent=l=='en'?'TR':'EN';lb.lang=l=='en'?'tr':'en';lb.setAttribute('aria-label',l=='en'?"Türkçeye geç":"Switch to English");setMood(mood);
- st.setAttribute('aria-label',l=='en'?'Three pixel cats in a room':"İstanbul Boğazı'na bakan bir çatıda üç piksel kedi");cw&&size();dw&&dwall()};
+ st.setAttribute('aria-label',YB?l=='en'?'Three pixel cats by a New Year tree':'Yılbaşı ağacının önünde üç piksel kedi':l=='en'?'Three pixel cats in a room':"İstanbul Boğazı'na bakan bir çatıda üç piksel kedi");cw&&size();dw&&dwall()};
 lb.onclick=()=>{setLang(lang=='tr'?'en':'tr');try{localStorage.macatPick=lang}catch(e){}};
 
 // ---- Kediler: uygulamadaki gerçek kareler. cats.webp: 3 satır (tekir, duman, turuncu), 14 sütun.
@@ -133,7 +138,7 @@ let FL=22,S=4,w=0,h=0,room=null,ball=null,drag=null,tick=0;
 const pets=['tekir','duman','turuncu'].map((n,i)=>({n,x:0,d:i==1?-1:1,m:['walk','sit','walk'][i],t:120+i*90,s:0}));let K=1,cw=0,ch=0,R=1;
 const dark=()=>{const t=document.documentElement.dataset.theme;return t?t=='dark':dk.matches};
 // ---- Türkçede oda yerine İstanbul. Dosyalarda üstte gökyüzü, deniz ve çatı (1260x183), altında parçalar var: [x, genişlik, sahnedeki y]
-const ist=[0,1].map(()=>new Image()),ISTH=183,PART={kule:[0,90,29],galata:[100,104,3],cami:[210,60,29],vapur:[280,90,29],ay:[440,40,29],isik:[490,104,29]},isTR=()=>lang=='tr';
+const ist=[0,1].map(()=>new Image()),ISTH=183,PART={kule:[0,90,29],galata:[100,104,3],cami:[210,60,29],vapur:[280,90,29],ay:[440,40,29],isik:[490,104,29]},YB='yb' in document.documentElement.dataset,isTR=()=>lang=='tr'&&!YB;
 const part=(x,im,n,at,y=0)=>{const[a,b,c]=PART[n];x.drawImage(im,a,ISTH,b,124,Math.round(at),c+y,b,124)};
 const spots=(q,desk)=>q<230?{kule:-2,galata:q-100,cami:null,ay:q*.44}:desk?{kule:q*.5-46,galata:q-104,cami:q*.1,ay:q*.52}:{kule:q*.12,galata:q-104,cami:q*.56,ay:q*.45};
 // arka: vapurun arkasında kalanlar, ön: önünde kalanlar
@@ -144,7 +149,32 @@ function bosphorus(q,e,front,desk){const c=document.createElement('canvas'),im=i
  for(const[a,w,px,py]of q<230?[[20,11,.5,62],[40,5,.44,84]]:[[0,13,.36,66],[20,11,.68,44],[40,5,.42,80],[40,5,.72,72]])x.drawImage(im,380+a,ISTH,w,5,Math.round(q*px),y+py,w,5);
  return c}
 let front=null,boat=.42;
+// ---- Yılbaşı odası. yilbasi.png: ağaç, yanıp sönen hali, hediyeler (uygulamadaki çizimler)
+const nyi=new Image();let ny=null;
+function newYear(){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),n=dark(),f=h-FL,m=w<300;
+ const r=(a,b,q,e,col)=>{x.fillStyle=col;x.fillRect(Math.round(a),Math.round(b),q,e)};
+ const fr=n?'#14191d':'#3a2430',wood=n?'#5b3a35':'#c98a55',wd=n?'#41292a':'#b87845',pane=n?'#956e5a':'#f3f6e6',snow=n?'#dce4f2':'#fff';
+ r(0,f-7,w,7,n?'#74434d':'#f8fbf4');r(0,f-1,w,1,n?'#0003':'#d8b48c');
+ r(0,f,w,FL,wood);for(let j=0;j*9<FL;j++){r(0,f+j*9,w,1,wd);for(let i=j%2*35;i<w;i+=70)r(i,f+j*9,1,9,wd)}
+ // kilim
+ const kx=Math.round(w*.05),kw=w-2*kx,ky=f+10,kh=FL-15;r(kx,ky,kw,kh,fr);r(kx-2,ky+2,kw+4,kh-4,fr);r(kx,ky+2,kw,kh-4,n?'#8a2036':'#c94040');
+ for(const y of[ky+4,ky+kh-5])r(kx+3,y,kw-6,1,n?'#c08a8a':'#fff1dc');
+ for(let i=kx+14;i<kx+kw-10;i+=16)for(let a=-2;a<3;a++)for(let b=-2;b<3;b++)if(Math.abs(a)+Math.abs(b)<3&&!((a+b)&1))r(i+a,ky+(kh>>1)+b,1,1,n?'#c08a8a':'#fff1dc');
+ // pencere
+ const ww=m?74:104,wh=m?62:78,wx=m?w-ww-14:Math.round(w*.62),wy=m?14:12,pw=(ww-16)/2,ph=wh-14,P=[wx+6,wx+10+pw];
+ r(wx-2,wy-3,ww+4,wh+3,fr);r(wx,wy,ww,wh,pane);
+ P.forEach((a,i)=>{const b=wy+6;r(a,b,pw,ph,n?'#0b1238':'#92d3ee');r(a+pw*.3,b+ph*.58,pw*.42,ph*.1,n?'#8fa3c8':'#e4eff2');r(a,b+Math.round(ph*.66),pw,ph-Math.round(ph*.66),n?'#8fa3c8':'#e4eff2');
+  if(n&&i){r(a+8,b+7,3,8,'#fdf0c0');r(a+8,b+12,8,3,'#fdf0c0')}
+  for(const[q,y]of[[.24,.76],[.72,.67]]){const g=n?'#24486b':'#3f7d57',cx=Math.round(a+pw*q),by=Math.round(b+ph*y);for(let k=0;k<5;k++)r(cx-k,by-10+k*2,2*k+1,2,g);r(cx,by-11,1,1,snow)}});
+ r(wx-2,wy-1,ww+4,1,n?'#2f7a50':'#2e8056');['#ffd154','#a8433a','#7fd6f5','#a87c34','#ff785c','#4b8ba6','#ffd154','#a8433a','#7fd6f5'].forEach((q,i)=>r(wx+i*(ww-2)/8,wy,2,3,q));
+ r(wx-6,wy+wh,ww+12,6,fr);r(wx-5,wy+wh-1,ww+10,3,snow);r(wx-5,wy+wh+2,ww+10,3,pane);r(wx+5,wy+wh-3,ww*.28,2,snow);r(wx+ww*.58,wy+wh-2,ww*.24,1,snow);
+ ny={P,pw,ph,y:wy+6,t:m?8:Math.round(w*.13),f};return c}
+function nyDraw(){const{P,pw,ph,y,t,f}=ny;sx.fillStyle='#fff';
+ for(const a of P)for(let i=0;i<9;i++){const k=i%3?1:2,v=.14+i%4*.04,b=(i*23+tick*v)%(ph-k),q=(i*17+Math.sin(tick/60+i)*2+pw)%(pw-k);sx.fillRect((a+Math.round(q))*S,(y+Math.round(b))*S,k*S,k*S)}
+ if(!nyi.naturalWidth)return;sx.drawImage(nyi,(tick>>5&1)*76,0,76,108,t*S,(f-99)*S,76*S,108*S);
+ const g=(q,b)=>sx.drawImage(nyi,152,68,64,40,Math.round(q)*S,b*S,64*S,40*S);g(t+(w<300?66:74),f-32);if(w>420)g(w*.86,f-32)}
 function paint(){
+ if(YB){front=null;return newYear()}
  if(isTR()){front=bosphorus(w,h,1);return bosphorus(w,h)}
  front=null;
  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),n=dark(),f=h-FL;
@@ -171,9 +201,9 @@ function paint(){
  }
  if(w>=280){const lx=Math.round(w*.9);r(lx,f-62,2,62,wd);r(lx-6,f-2,14,2,wd);for(let i=0;i<13;i++)r(lx-5-i/2,f-75+i,12+i,1,n?'#ffdf8a':'#ffe9b0')}
  return c}
-function size(){const v=st.clientWidth;if(!v)return;const ow=cw;cw=v;S=isTR()?2:cw<600?2.5:3;FL=isTR()?33:22;K=cw<600?.72:1;w=Math.ceil(cw/S);h=isTR()?ISTH:cw<600?116:124;ch=Math.round(h*S);R=Math.min(3,devicePixelRatio||1);
+function size(){const v=st.clientWidth;if(!v)return;const ow=cw;cw=v;S=YB?cw<600?1.5:2:isTR()?2:cw<600?2.5:3;FL=YB?cw<600?36:33:isTR()?33:22;K=cw<600?.72:1;w=Math.ceil(cw/S);h=YB?cw<600?193:186:isTR()?ISTH:cw<600?116:124;ch=Math.round(h*S);R=Math.min(3,devicePixelRatio||1);
  st.width=Math.round(cw*R);st.height=Math.round(ch*R);st.style.height=ch+'px';pets.forEach((p,i)=>p.x=ow?p.x*cw/ow:cw*(i+.5)/3);room=paint();draw()}
-function draw(){if(!room||!cats.naturalWidth)return;sx.setTransform(R,0,0,R,0,0);sx.imageSmoothingEnabled=false;sx.clearRect(0,0,cw,ch);sx.drawImage(room,0,0,w*S,ch);if(front){const im=ist[+dark()],[a,b,y]=PART.vapur;if(im.naturalWidth)sx.drawImage(im,a,ISTH,b,124,Math.round(boat*(w+b)-b)*S,y*S,b*S,124*S);sx.drawImage(front,0,0,w*S,ch)}sx.imageSmoothingEnabled=K*R%1>0;sx.imageSmoothingQuality='high';
+function draw(){if(!room||!cats.naturalWidth)return;sx.setTransform(R,0,0,R,0,0);sx.imageSmoothingEnabled=false;sx.clearRect(0,0,cw,ch);sx.drawImage(room,0,0,w*S,ch);if(YB)nyDraw();if(front){const im=ist[+dark()],[a,b,y]=PART.vapur;if(im.naturalWidth)sx.drawImage(im,a,ISTH,b,124,Math.round(boat*(w+b)-b)*S,y*S,b*S,124*S);sx.drawImage(front,0,0,w*S,ch)}sx.imageSmoothingEnabled=K*R%1>0;sx.imageSmoothingQuality='high';
  pets.forEach((p,i)=>{const y=ch-FL*S+16*K+i*13*K;
   const f=p.m=='walk'?WALK[Math.floor(p.s/(13*K))%8]:p.m=='sleep'?NAP:(tick+i*70)%260<9?BLINK:SIT;
   sx.fillStyle='#0003';sx.beginPath();sx.ellipse(p.x,y-1,(p.m=='sit'?46:66)*K,6*K,0,0,7);sx.fill();put(sx,p.n,f,p.x,y,K,p.d)});
@@ -241,9 +271,10 @@ function ddraw(){if(!dw||!cats.naturalWidth||!extra.naturalWidth)return;const r=
  for(const p of dcats){const f=dframe(p),y=p.y+1;if(f<100){put(dx,p.n,f,p.x,y,DK,p.d);continue}
   dx.save();dx.translate(p.x,y);dx.scale(p.d*DK,DK);dx.drawImage(extra,(f-100)*216,ROW[p.n]*216,216,216,-108,-211,216,216);dx.restore()}}
 const dplace=w=>{const m=dw/2,a=w.i?m+4:4,b=(w.i?dw-4:m-4)-w.w;w.x=Math.max(a,Math.min(b,w.x));w.y=Math.max(150*DK,Math.min(fl-222*DK,w.y));w.el.style.width=w.w+'px';w.el.style.transform=`translate(${w.x}px,${w.y}px)`};
-function dwall(){const c=$('wall'),x=c.getContext('2d'),n=dark();if(isTR()){const W=c.width=Math.ceil(dw/2),H=c.height=Math.ceil(dh/2);x.drawImage(bosphorus(W,H,0,1),0,19);x.drawImage(bosphorus(W,H,1,1),0,19);x.fillStyle=n?'#0b1238':'#6fc0e6';x.fillRect(0,0,W,19);return}const W=c.width=Math.ceil(dw/4),H=c.height=Math.ceil(dh/4);x.fillStyle=n?'#0b1238':'#bfe9f5';x.fillRect(0,0,W,H);
+function dwall(){const c=$('wall'),x=c.getContext('2d'),n=dark();if(isTR()){const W=c.width=Math.ceil(dw/2),H=c.height=Math.ceil(dh/2);x.drawImage(bosphorus(W,H,0,1),0,19);x.drawImage(bosphorus(W,H,1,1),0,19);x.fillStyle=n?'#0b1238':'#6fc0e6';x.fillRect(0,0,W,19);return}const W=c.width=Math.ceil(dw/4),H=c.height=Math.ceil(dh/4);x.fillStyle=n?'#0b1238':YB?'#92d3ee':'#bfe9f5';x.fillRect(0,0,W,H);
  if(n){x.fillStyle='#fff';for(let i=0;i<40;i++)x.fillRect((i*37)%W,(i*17)%Math.round(H*.6),1,1)}
- for(let i=0;i<W;i++){const a=Math.round(H*.42+7*Math.sin(i/19)),b=Math.round(H*.26+5*Math.sin(i/13+2));x.fillStyle=n?'#2a3b6b':'#8cc7b0';x.fillRect(i,H-a,1,a);x.fillStyle=n?'#1e2c4f':'#4f9d83';x.fillRect(i,H-b,1,b)}}
+ for(let i=0;i<W;i++){const a=Math.round(H*.42+7*Math.sin(i/19)),b=Math.round(H*.26+5*Math.sin(i/13+2));x.fillStyle=YB?n?'#6d82ad':'#cfe3ec':n?'#2a3b6b':'#8cc7b0';x.fillRect(i,H-a,1,a);x.fillStyle=YB?n?'#8fa3c8':'#eef6f8':n?'#1e2c4f':'#4f9d83';x.fillRect(i,H-b,1,b)}
+ if(YB){for(let i=9;i<W;i+=23){const y=Math.round(H-H*.26-5*Math.sin(i/13+2))+4+i%5;x.fillStyle=n?'#24486b':'#3f7d57';for(let k=0;k<6;k++)x.fillRect(i-k,y-12+k*2,2*k+1,2);x.fillStyle='#fff';x.fillRect(i,y-13,1,1)}x.fillStyle='#fff';const z=v=>Math.abs(Math.sin(v)*4375.85)%1;for(let i=1;i<W*H/300;i++)x.fillRect(z(i)*W|0,z(i+.5)*H|0,1,1)}}
 function dsize(){const W=box.clientWidth,H=box.clientHeight;if(!W||W==dw&&H==dh)return;const o=dw,ok=DK,r=Math.min(3,devicePixelRatio||1);dw=W;dh=H;DK=W<560?.52:W<900?.7:.85;fl=H-32+4;dc.width=W*r;dc.height=H*r;
  wins.forEach(w=>{const f=o?w.x/o:0;w.w=Math.round(W*(W<560?.37:.36));w.x=o?f*W:w.i?W*.94-w.w:W*.06;w.y=o?w.y:w.i?150*DK+22:fl-228*DK;dplace(w)});
  dcats.forEach((p,i)=>{if(!o){p.off=wins[0].w*(i?.52:.45);p.x=p.on?wins[p.p].x+p.off:W*.5;if(still.matches&&i==2)p.m='sit';if(i==1)p.t=2000}
@@ -262,7 +293,7 @@ extra.onload=ddraw;extra.src='climb.webp';requestAnimationFrame(dloop);
 if(/Android|iPhone|iPad/.test(navigator.userAgent))$('dm').href='https://ig.me/m/catist.macat';
 let l0=(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en';try{l0=localStorage.macatPick||l0}catch(e){}setLang(l0=='en'?'en':'tr');
 yarn.src='yarn.png';cats.onload=()=>{draw();mini();ddraw()};cats.src='cats.webp';
-ist.forEach((m,i)=>{m.onload=()=>{re();if(dw)dwall()};m.src=i?'istanbul-gece.png':'istanbul-gunduz.png'});
+if(YB){nyi.onload=draw;nyi.src='yilbasi.png'}else ist.forEach((m,i)=>{m.onload=()=>{re();if(dw)dwall()};m.src=i?'istanbul-gece.png':'istanbul-gunduz.png'});
 requestAnimationFrame(loop);
 }
 </script></body></html>
